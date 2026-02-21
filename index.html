@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>日期计算器</title>
     <style>
-        /* 基础样式与紫色渐变背景 */
+        /* 1. 基础样式（电脑端/桌面端）：还原您要求的大尺寸 */
         body {
             margin: 0;
             padding: 0;
@@ -18,9 +18,9 @@
             justify-content: center;
             overflow: hidden;
             position: relative;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        /* 整体容器：向上微调位置 */
         .main-container {
             display: flex;
             flex-direction: column;
@@ -29,6 +29,7 @@
             transform: translateY(-5vh); 
         }
 
+        /* 标题：还原 20% 高度，8vh 字号 */
         h1 {
             margin: 0;
             height: 20vh; 
@@ -45,7 +46,7 @@
             gap: 3vh;
         }
 
-        /* 按钮：调整圆角为 1.5vh */
+        /* 按钮：还原 3vh 字号，2vh/6vh 内边距，1.5vh 圆角 */
         .tab-btn {
             background: rgba(255, 255, 255, 0.2);
             border: 0.3vh solid white;
@@ -65,6 +66,7 @@
             box-shadow: 0 1vh 3vh rgba(0,0,0,0.3);
         }
 
+        /* 计算卡片：还原大间距 */
         .calculator-card {
             background: rgba(255, 255, 255, 0.15);
             padding: 5vh;
@@ -82,9 +84,10 @@
             align-items: center;
             gap: 2.5vh;
             margin-bottom: 4vh;
-            flex-wrap: wrap;
+            flex-wrap: wrap; /* 允许必要时换行 */
         }
 
+        /* 输入框：还原 2.5vh 字号 */
         input, select {
             padding: 1.5vh 2vh;
             border-radius: 1vh;
@@ -101,11 +104,44 @@
             font-weight: bold;
         }
 
-        .hidden {
-            display: none;
+        /* 2. 移动端适配：仅在屏幕宽度小于 600px 时生效 */
+        @media (max-width: 600px) {
+            h1 { font-size: 6vh; height: 15vh; }
+            
+            .tab-container {
+                flex-direction: column; 
+                gap: 1.5vh;
+                width: 80%;
+            }
+            
+            .tab-btn {
+                padding: 1.5vh;
+                font-size: 2.2vh;
+                width: 100%;
+            }
+
+            .input-group {
+                flex-direction: column;
+                gap: 1.5vh;
+            }
+
+            input, select {
+                width: 100%;
+                font-size: 2.2vh;
+                box-sizing: border-box; /* 防止边距撑破宽度 */
+            }
+
+            .calculator-card {
+                padding: 3vh 2vh;
+                width: 90%;
+            }
+
+            .main-container {
+                transform: translateY(-2vh);
+            }
         }
 
-        /* 底部 GitHub 链接样式优化 */
+        /* 底部 GitHub 链接 */
         .footer {
             position: absolute;
             bottom: 4vh;
@@ -114,11 +150,11 @@
         .footer a {
             color: rgba(255, 255, 255, 0.6);
             text-decoration: none;
-            transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 1.2vh; /* 图标和文字的间距 */
-            font-size: 2.2vh;
+            gap: 1vh;
+            font-size: 2vh;
+            transition: all 0.3s ease;
         }
 
         .footer a:hover {
@@ -126,18 +162,15 @@
             transform: scale(1.05);
         }
 
-        /* 控制图标大小 */
         .github-icon {
-            fill: currentColor; /* 使图标颜色随文字颜色变化 */
+            fill: currentColor;
             width: 3vh;
             height: 3vh;
         }
 
+        .hidden { display: none; }
         input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
+        input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     </style>
 </head>
 <body>
@@ -164,11 +197,13 @@
         <div id="modeTarget" class="calculator-card hidden">
             <div class="input-group">
                 <input type="date" id="baseDate">
-                <select id="direction">
-                    <option value="forward">往后</option>
-                    <option value="backward">往前</option>
-                </select>
-                <input type="number" id="daysOffset" placeholder="天数" min="0" value="0" style="width: 15vh;">
+                <div style="display:flex; gap:1.5vh; flex:1;">
+                    <select id="direction" style="flex:1">
+                        <option value="forward">往后</option>
+                        <option value="backward">往前</option>
+                    </select>
+                    <input type="number" id="daysOffset" placeholder="天数" min="0" value="0" style="flex:1; width: 10vh;">
+                </div>
                 <span style="font-size: 3vh;">天</span>
             </div>
             <div class="result-display">
@@ -179,47 +214,28 @@
 
     <div class="footer">
         <a href="https://github.com/XiyuMomoUra" target="_blank">
-            <svg class="github-icon" viewBox="0 0 16 16" version="1.1" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-            </svg>
+            <svg class="github-icon" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
             XiyuMomoUra
         </a>
     </div>
 
     <script>
-        /* JS 逻辑部分保持不变 */
-        function getTodayStr() {
-            return new Date().toISOString().split('T')[0];
-        }
+        function getTodayStr() { return new Date().toISOString().split('T')[0]; }
 
         window.onload = () => {
             const today = getTodayStr();
             document.getElementById('diffDate1').value = today;
             document.getElementById('diffDate2').value = today;
             document.getElementById('baseDate').value = today;
-            const inputs = document.querySelectorAll('input, select');
-            inputs.forEach(input => {
-                input.addEventListener('input', updateCalculations);
-            });
+            document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', updateCalculations));
             updateCalculations();
         };
 
         function switchMode(mode) {
-            const btnDiff = document.getElementById('btnDiff');
-            const btnTarget = document.getElementById('btnTarget');
-            const modeDiff = document.getElementById('modeDiff');
-            const modeTarget = document.getElementById('modeTarget');
-            if (mode === 'diff') {
-                btnDiff.classList.add('active');
-                btnTarget.classList.remove('active');
-                modeDiff.classList.remove('hidden');
-                modeTarget.classList.add('hidden');
-            } else {
-                btnDiff.classList.remove('active');
-                btnTarget.classList.add('active');
-                modeDiff.classList.add('hidden');
-                modeTarget.classList.remove('hidden');
-            }
+            document.getElementById('btnDiff').classList.toggle('active', mode === 'diff');
+            document.getElementById('btnTarget').classList.toggle('active', mode === 'target');
+            document.getElementById('modeDiff').classList.toggle('hidden', mode !== 'diff');
+            document.getElementById('modeTarget').classList.toggle('hidden', mode !== 'target');
             updateCalculations();
         }
 
@@ -227,30 +243,18 @@
             const d1 = new Date(document.getElementById('diffDate1').value);
             const d2 = new Date(document.getElementById('diffDate2').value);
             if (!isNaN(d1) && !isNaN(d2)) {
-                const diffTime = Math.abs(d2 - d1);
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                document.getElementById('diffResult').innerText = diffDays;
+                document.getElementById('diffResult').innerText = Math.ceil(Math.abs(d2 - d1) / (1000 * 60 * 60 * 24));
             }
+
             const baseDate = new Date(document.getElementById('baseDate').value);
-            const direction = document.getElementById('direction').value;
             const offset = parseInt(document.getElementById('daysOffset').value) || 0;
-            const targetResultSpan = document.getElementById('targetResult');
             if (!isNaN(baseDate)) {
                 let targetDate = new Date(baseDate);
-                if (direction === 'forward') {
-                    targetDate.setDate(baseDate.getDate() + offset);
+                targetDate.setDate(baseDate.getDate() + (document.getElementById('direction').value === 'forward' ? offset : -offset));
+                if (targetDate < new Date('1900-01-01') || targetDate > new Date('2099-12-31')) {
+                    document.getElementById('targetResult').innerText = "天数超出范围";
                 } else {
-                    targetDate.setDate(baseDate.getDate() - offset);
-                }
-                const minDate = new Date('1900-01-01');
-                const maxDate = new Date('2099-12-31');
-                if (targetDate < minDate || targetDate > maxDate) {
-                    targetResultSpan.innerText = "天数超出范围";
-                } else {
-                    const y = targetDate.getFullYear();
-                    const m = String(targetDate.getMonth() + 1).padStart(2, '0');
-                    const d = String(targetDate.getDate()).padStart(2, '0');
-                    targetResultSpan.innerText = `${y}年${m}月${d}日`;
+                    document.getElementById('targetResult').innerText = `${targetDate.getFullYear()}年${String(targetDate.getMonth() + 1).padStart(2, '0')}月${String(targetDate.getDate()).padStart(2, '0')}日`;
                 }
             }
         }
