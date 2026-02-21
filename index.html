@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日期计算器</title>
+    <style>
+        /* 基础样式与紫色渐变背景 */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #8e2de2, #4a00e0);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 整体容器：向上微调位置 */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            transform: translateY(-5vh); 
+        }
+
+        h1 {
+            margin: 0;
+            height: 20vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8vh; 
+            text-align: center;
+        }
+
+        .tab-container {
+            margin-bottom: 5vh;
+            display: flex;
+            gap: 3vh;
+        }
+
+        /* 按钮：调整圆角为 1.5vh */
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 0.3vh solid white;
+            color: white;
+            padding: 2vh 6vh;    
+            font-size: 3vh;      
+            cursor: pointer;
+            border-radius: 1.5vh; 
+            transition: all 0.3s ease;
+            outline: none;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #4a00e0;
+            box-shadow: 0 1vh 3vh rgba(0,0,0,0.3);
+        }
+
+        .calculator-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 5vh;
+            border-radius: 3vh;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2vh 5vh rgba(0,0,0,0.2);
+            text-align: center;
+            width: 80vw;
+            max-width: 90vh; 
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5vh;
+            margin-bottom: 4vh;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 1.5vh 2vh;
+            border-radius: 1vh;
+            border: none;
+            background: white;
+            color: #333;
+            font-size: 2.5vh; 
+            outline: none;
+        }
+
+        .result-display {
+            font-size: 4.5vh;
+            margin-top: 1vh;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* 底部 GitHub 链接样式优化 */
+        .footer {
+            position: absolute;
+            bottom: 4vh;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1.2vh; /* 图标和文字的间距 */
+            font-size: 2.2vh;
+        }
+
+        .footer a:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* 控制图标大小 */
+        .github-icon {
+            fill: currentColor; /* 使图标颜色随文字颜色变化 */
+            width: 3vh;
+            height: 3vh;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>日期计算器</h1>
+
+        <div class="tab-container">
+            <button id="btnDiff" class="tab-btn active" onclick="switchMode('diff')">计算两个日期之差</button>
+            <button id="btnTarget" class="tab-btn" onclick="switchMode('target')">计算n天前后的日期</button>
+        </div>
+
+        <div id="modeDiff" class="calculator-card">
+            <div class="input-group">
+                <input type="date" id="diffDate1">
+                <span style="font-size: 3vh;">与</span>
+                <input type="date" id="diffDate2">
+            </div>
+            <div class="result-display">
+                相差 <span id="diffResult">0</span> 天
+            </div>
+        </div>
+
+        <div id="modeTarget" class="calculator-card hidden">
+            <div class="input-group">
+                <input type="date" id="baseDate">
+                <select id="direction">
+                    <option value="forward">往后</option>
+                    <option value="backward">往前</option>
+                </select>
+                <input type="number" id="daysOffset" placeholder="天数" min="0" value="0" style="width: 15vh;">
+                <span style="font-size: 3vh;">天</span>
+            </div>
+            <div class="result-display">
+                <span id="targetResult"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="https://github.com/XiyuMomoUra" target="_blank">
+            <svg class="github-icon" viewBox="0 0 16 16" version="1.1" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+            XiyuMomoUra
+        </a>
+    </div>
+
+    <script>
+        /* JS 逻辑部分保持不变 */
+        function getTodayStr() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        window.onload = () => {
+            const today = getTodayStr();
+            document.getElementById('diffDate1').value = today;
+            document.getElementById('diffDate2').value = today;
+            document.getElementById('baseDate').value = today;
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', updateCalculations);
+            });
+            updateCalculations();
+        };
+
+        function switchMode(mode) {
+            const btnDiff = document.getElementById('btnDiff');
+            const btnTarget = document.getElementById('btnTarget');
+            const modeDiff = document.getElementById('modeDiff');
+            const modeTarget = document.getElementById('modeTarget');
+            if (mode === 'diff') {
+                btnDiff.classList.add('active');
+                btnTarget.classList.remove('active');
+                modeDiff.classList.remove('hidden');
+                modeTarget.classList.add('hidden');
+            } else {
+                btnDiff.classList.remove('active');
+                btnTarget.classList.add('active');
+                modeDiff.classList.add('hidden');
+                modeTarget.classList.remove('hidden');
+            }
+            updateCalculations();
+        }
+
+        function updateCalculations() {
+            const d1 = new Date(document.getElementById('diffDate1').value);
+            const d2 = new Date(document.getElementById('diffDate2').value);
+            if (!isNaN(d1) && !isNaN(d2)) {
+                const diffTime = Math.abs(d2 - d1);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('diffResult').innerText = diffDays;
+            }
+            const baseDate = new Date(document.getElementById('baseDate').value);
+            const direction = document.getElementById('direction').value;
+            const offset = parseInt(document.getElementById('daysOffset').value) || 0;
+            const targetResultSpan = document.getElementById('targetResult');
+            if (!isNaN(baseDate)) {
+                let targetDate = new Date(baseDate);
+                if (direction === 'forward') {
+                    targetDate.setDate(baseDate.getDate() + offset);
+                } else {
+                    targetDate.setDate(baseDate.getDate() - offset);
+                }
+                const minDate = new Date('1900-01-01');
+                const maxDate = new Date('2099-12-31');
+                if (targetDate < minDate || targetDate > maxDate) {
+                    targetResultSpan.innerText = "天数超出范围";
+                } else {
+                    const y = targetDate.getFullYear();
+                    const m = String(targetDate.getMonth() + 1).padStart(2, '0');
+                    const d = String(targetDate.getDate()).padStart(2, '0');
+                    targetResultSpan.innerText = `${y}年${m}月${d}日`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
